@@ -4,11 +4,29 @@
 
 This project is a self-hosted infrastructure environment built with Docker and Docker Compose.
 
-The goal is to deploy and manage multiple services on a single machine, make selected services publicly accessible through HTTPS, provide centralized authentication, monitor service availability and implement database backups.
+The goal is to deploy and manage multiple services on a single machine, make selected services publicly accessible through HTTPS, provide centralized authentication, monitor service availability and implement automated database backups.
 
 The infrastructure runs on Ubuntu through WSL2 on Windows 11.
 
-## 2. Architecture
+## 2. Project Information
+
+**Public Application URL:**
+
+https://hp-younes.tailf4afb2.ts.net/
+
+**GitHub Repository:**
+
+https://github.com/younes-che/devops
+
+**Test Account:**
+
+- Username: `lector`
+- Access: Read-only access to the Personal Dashboard.
+- Password: Provided separately through the private DigitAP submission.
+
+The test account allows the evaluator to log in and view the Personal Dashboard.
+
+## 3. Architecture
 
 The infrastructure uses the following traffic flow:
 
@@ -18,9 +36,9 @@ Internet → Tailscale Funnel → Traefik → Docker Services
 - **Traefik:** Reverse proxy that routes incoming requests to the correct services.
 - **Docker Compose:** Manages the containers and their configuration.
 - **PostgreSQL:** Database server for Authentik and the custom dashboard.
-- **Authentik:** Centralized authentication using OpenID Connect.
+- **Authentik:** Centralized authentication using OpenID Connect (OIDC).
 
-## 3. Technologies
+## 4. Technologies
 
 - Docker
 - Docker Compose
@@ -33,7 +51,7 @@ Internet → Tailscale Funnel → Traefik → Docker Services
 - Nginx
 - Uptime Kuma
 
-## 4. Services
+## 5. Services
 
 | Service | Description |
 |---|---|
@@ -47,11 +65,11 @@ Internet → Tailscale Funnel → Traefik → Docker Services
 | Whoami | Diagnostic service showing request information |
 | Database Backup | Automated PostgreSQL backups |
 
-## 5. Public Access
+## 6. Public Access
 
-The infrastructure is accessible through the following URL:
+The infrastructure is accessible through:
 
-**https://hp-younes.tailf4afb2.ts.net/**
+https://hp-younes.tailf4afb2.ts.net/
 
 Public routes:
 
@@ -61,9 +79,11 @@ Public routes:
 - `/docs/` – Project Documentation
 - `/whoami/` – Whoami
 
-The public URL is provided by Tailscale Funnel. The host machine, Docker Desktop and Tailscale must be running for the services to remain accessible.
+The public URL is provided by Tailscale Funnel.
 
-## 6. Installation and Startup
+The host machine, Docker Desktop and Tailscale must be running for the services to remain accessible.
+
+## 7. Installation and Startup
 
 ### Requirements
 
@@ -99,7 +119,7 @@ The public URL is provided by Tailscale Funnel. The host machine, Docker Desktop
 
    `tailscale funnel --bg 80`
 
-## 7. Environment Variables and Secrets
+## 8. Environment Variables and Secrets
 
 The project uses a `.env` file for configuration and sensitive values.
 
@@ -111,7 +131,7 @@ Generate unique secrets and passwords before starting the infrastructure.
 
 Never publish actual passwords, API keys or secret keys in the repository.
 
-## 8. Authentication
+## 9. Authentication
 
 Authentik provides centralized authentication for the custom Personal Dashboard.
 
@@ -119,7 +139,9 @@ The dashboard uses OpenID Connect (OIDC) to authenticate users through Authentik
 
 A user must be authenticated before accessing the dashboard.
 
-## 9. Database and Backup Strategy
+The evaluator can use the provided `lector` account to access the Personal Dashboard.
+
+## 10. Database and Backup Strategy
 
 PostgreSQL stores the data for Authentik and the Personal Dashboard.
 
@@ -132,13 +154,13 @@ An automated backup container runs a backup script every 24 hours.
 
 **Limitation:** Backups are stored on the same machine. No off-site backup is configured.
 
-## 10. Monitoring
+## 11. Monitoring
 
 Uptime Kuma monitors the availability of the infrastructure services.
 
 It checks whether configured services are reachable and displays their status in its dashboard.
 
-## 11. Manual Configuration
+## 12. Manual Configuration
 
 Some configuration steps must be performed manually:
 
@@ -148,7 +170,7 @@ Some configuration steps must be performed manually:
 - Configuration of Tailscale Funnel.
 - Initial Uptime Kuma account and monitor configuration.
 
-## 12. Security
+## 13. Security
 
 - Services run in Docker containers.
 - Traefik handles incoming HTTP traffic from Tailscale Funnel.
@@ -156,9 +178,20 @@ Some configuration steps must be performed manually:
 - Authentik handles centralized authentication.
 - Environment secrets are kept outside version control.
 - The PostgreSQL database is not directly exposed to the internet.
+- The Personal Dashboard requires authentication.
 
-## 13. Repository
+## 14. Repository and Submission
 
-GitHub repository:
+The complete source code and Git history are included in the submitted ZIP archive.
 
-https://github.com/younes-che/devops
+The ZIP includes the `.git` directory.
+
+The actual `.env` file and runtime database files are excluded.
+
+The evaluator can use the following information:
+
+- **Application URL:** https://hp-younes.tailf4afb2.ts.net/
+- **GitHub:** https://github.com/younes-che/devops
+- **Username:** `lector`
+- **Password:** 'lectordevops2627'
+- **Permissions:** Read-only access to the Personal Dashboard.
