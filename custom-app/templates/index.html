@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personal Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Personal Dashboard</h1>
+	<p>Ingelogd als: {{ user.get('name', user.get('email', 'Gebruiker')) }}</p>
+	<a href="/dashboard/logout">Uitloggen</a>
+        <p>Overzicht van mijn self-hosted infrastructuur.</p>
+
+        <section class="card">
+            <h2>Nieuwe service toevoegen</h2>
+
+            <form action="/dashboard/add" method="POST">
+                <input name="name" placeholder="Servicenaam" required>
+                <input name="url" placeholder="URL" required>
+                <button type="submit">Toevoegen</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Mijn services</h2>
+
+            {% if services %}
+                {% for service in services %}
+                    <div class="service">
+                        <div>
+                            <strong>{{ service[1] }}</strong>
+                            <p>{{ service[2] }}</p>
+                        </div>
+                        <span>{{ service[3] }}</span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Nog geen services toegevoegd.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
