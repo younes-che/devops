@@ -1,0 +1,244 @@
+
+/* General */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #111827;
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+/* Header and navigation */
+header {
+    background-color: #1f2937;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #374151;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* Hero section */
+.hero {
+    padding: 85px 20px;
+    text-align: center;
+    background-color: #172337;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #60a5fa;
+}
+
+.hero p {
+    color: #b0bdcf;
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+.hero a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 11px 20px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.hero a:hover {
+    background-color: #1d4ed8;
+}
+
+/* Content sections */
+.container {
+    width: 84%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 55px 0;
+}
+
+.container h2,
+.architecture h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #9ca3af;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+/* Service cards */
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.service-card {
+    background-color: #1f2937;
+    padding: 23px;
+    border: 1px solid #374151;
+    border-radius: 7px;
+    transition: border-color 0.2s;
+}
+
+.service-card:hover {
+    border-color: #60a5fa;
+}
+
+.service-card h3 {
+    color: #60a5fa;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.service-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.service-card a:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+/* Architecture section */
+.architecture {
+    background-color: #1f2937;
+    padding: 50px 8%;
+    text-align: center;
+    border-top: 1px solid #374151;
+    border-bottom: 1px solid #374151;
+}
+
+.architecture p {
+    color: #b0bdcf;
+    max-width: 700px;
+    margin: 12px auto;
+}
+
+.architecture-flow {
+    margin-top: 25px;
+    padding: 17px;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    color: #60a5fa;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background-color: #1f2937;
+    text-align: center;
+    padding: 25px 15px;
+    color: #9ca3af;
+    font-size: 13px;
+    border-top: 1px solid #374151;
+}
+
+footer p {
+    margin: 5px;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-flow {
+        line-height: 2;
+    }
+}

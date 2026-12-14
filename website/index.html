@@ -1,22 +1,207 @@
+
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Self-Hosted Infrastructure</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    <h1>My Self-Hosted Infrastructure</h1>
-    <p>Welkom op mijn persoonlijke DevOps-project.</p>
-    <p>Deze omgeving wordt beheerd met Docker en Docker Compose.</p>
 
-    <h2>Infrastructure</h2>
-    <ul>
-        <li>Reverse Proxy: Traefik</li>
-        <li>Authentication: Authentik</li>
-        <li>Database: PostgreSQL</li>
-        <li>Monitoring: Uptime Kuma</li>
-        <li>Custom Application: Personal Dashboard</li>
-    </ul>
+<body>
+
+<header>
+    <div class="logo">My DevOps Project</div>
+
+    <nav>
+        <a href="#services">Technologies</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#public-services">Public Services</a>
+        <a href="/dashboard/">Dashboard</a>
+    </nav>
+</header>
+
+<!-- INTRODUCTION -->
+<section class="hero">
+    <h1>My Self-Hosted <span>Infrastructure</span></h1>
+
+    <p>
+        Welcome to my personal DevOps project.
+        This environment is built using Docker and Docker Compose.
+        It includes authentication, monitoring, database services
+        and my own web application.
+    </p>
+
+    <a href="#services">Explore my infrastructure</a>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section class="container" id="services">
+
+    <h2>Technologies & Services</h2>
+
+    <p class="section-description">
+        These are the main technologies I use in my infrastructure.
+    </p>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3>Docker</h3>
+            <p>
+                Runs the different applications in isolated containers.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Docker Compose</h3>
+            <p>
+                Manages all containers through one configuration file.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Traefik</h3>
+            <p>
+                Acts as a reverse proxy and routes traffic to the correct services.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Nginx</h3>
+            <p>
+                Hosts the static website and project documentation.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Authentik</h3>
+            <p>
+                Handles authentication and identity management.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>PostgreSQL</h3>
+            <p>
+                Stores the data used by Authentik and my own application.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Python & Flask</h3>
+            <p>
+                Used to build my own Personal Dashboard application.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Uptime Kuma</h3>
+            <p>
+                Monitors the availability of my services.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Tailscale Funnel</h3>
+            <p>
+                Makes my local infrastructure publicly accessible through HTTPS.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Ubuntu / WSL2</h3>
+            <p>
+                Provides the Linux environment where I manage the project.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="architecture" id="architecture">
+
+    <h2>How does it work?</h2>
+
+    <p>
+        Incoming traffic is forwarded through Tailscale Funnel
+        to Traefik. Traefik then sends the request to the correct
+        Docker container.
+    </p>
+
+    <div class="architecture-flow">
+        Internet → Tailscale Funnel → Traefik → Docker Services
+    </div>
+
+</section>
+
+<!-- PUBLIC SERVICES -->
+<section class="container" id="public-services">
+
+    <h2>Public Services</h2>
+
+    <p class="section-description">
+        The following services are publicly accessible through HTTPS.
+        Click on a service to open it.
+    </p>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3>Setup Website</h3>
+            <p>
+                Main page of my self-hosted infrastructure.
+            </p>
+            <a href="/">Open Website →</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Authentik</h3>
+            <p>
+                Identity and authentication management.
+            </p>
+            <a href="/authentik/">Open Authentik →</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Personal Dashboard</h3>
+            <p>
+                My own Flask application connected to PostgreSQL.
+            </p>
+            <a href="/dashboard/">Open Dashboard →</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Documentation</h3>
+            <p>
+                Project documentation and infrastructure information.
+            </p>
+            <a href="/docs/">Open Documentation →</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Whoami</h3>
+            <p>
+                Test service used to verify reverse proxy routing.
+            </p>
+            <a href="/whoami/">Open Whoami →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>My Self-Hosted DevOps Project</p>
+    <p>Built with Docker, Traefik and open-source technologies.</p>
+    <a href="https://github.com/younes-che/devops"
+       target="_blank" rel="noopener noreferrer">
+        View project on GitHub
+    </a>
+</footer>
+
 </body>
 </html>
