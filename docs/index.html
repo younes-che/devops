@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure Documentation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #10141d;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        main {
+            max-width: 850px;
+            margin: auto;
+        }
+        h1 { color: #60a5fa; }
+        section {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        a { color: #60a5fa; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Infrastructure Documentation</h1>
+    <p>Documentatie van mijn self-hosted DevOps-project.</p>
+
+    <section>
+        <h2>Infrastructure</h2>
+        <ul>
+            <li>Docker & Docker Compose</li>
+            <li>Traefik Reverse Proxy</li>
+            <li>Tailscale Funnel voor HTTPS</li>
+            <li>PostgreSQL database</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Services</h2>
+        <ul>
+            <li>Setup Website</li>
+            <li>Authentik Authentication</li>
+            <li>Personal Dashboard</li>
+            <li>Uptime Kuma Monitoring</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Security & Backup</h2>
+        <ul>
+            <li>Authenticatie via Authentik</li>
+            <li>HTTPS via Tailscale Funnel</li>
+            <li>Databaseback-ups met PostgreSQL pg_dump</li>
+            <li>Gevoelige configuratie in een lokaal .env-bestand</li>
+        </ul>
+    </section>
+</main>
+<h2>Backup Strategy</h2>
+
+<p>
+    PostgreSQL databases are backed up automatically every 24 hours
+    using a dedicated Docker container.
+</p>
+
+<ul>
+    <li>Backup frequency: Every 24 hours.</li>
+    <li>Backup format: PostgreSQL custom format (.dump).</li>
+    <li>Retention period: 7 days.</li>
+    <li>Databases backed up: Authentik and Personal Dashboard.</li>
+    <li>Storage location: Local backups directory.</li>
+</ul>
+
+<h3>Restore Test</h3>
+
+<p>
+    A restore test was performed using the Personal Dashboard backup.
+    The backup was restored into a separate temporary PostgreSQL database.
+    The services table and its original data were successfully recovered.
+    The production database remained unchanged.
+</p>
+</body>
+</html>

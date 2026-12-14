@@ -32,6 +32,40 @@ services:
     networks:
       - proxy
 
+  documentation:
+    image: nginx:alpine
+    container_name: project-documentation
+    restart: unless-stopped
+    volumes:
+      - ./docs:/usr/share/nginx/html:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.documentation.rule=Host(`hp-younes.tailf4afb2.ts.net`) && PathPrefix(`/docs`)"
+      - "traefik.http.routers.documentation.priority=80"
+      - "traefik.http.routers.documentation.entrypoints=web"
+      - "traefik.http.routers.documentation.middlewares=documentation-strip"
+      - "traefik.http.middlewares.documentation-strip.stripprefix.prefixes=/docs"
+      - "traefik.http.services.documentation.loadbalancer.server.port=80"
+    networks:
+      - proxy
+
+  whoami:
+    image: traefik/whoami
+    container_name: whoami
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.whoami.rule=Host(`hp-younes.tailf4afb2.ts.net`) && PathPrefix(`/whoami`)"
+      - "traefik.http.routers.whoami.priority=80"
+      - "traefik.http.routers.whoami.entrypoints=web"
+      - "traefik.http.routers.whoami.middlewares=whoami-strip"
+      - "traefik.http.middlewares.whoami-strip.stripprefix.prefixes=/whoami"
+      - "traefik.http.services.whoami.loadbalancer.server.port=80"
+    networks:
+      - proxy
+
   postgresql:
     image: postgres:16-alpine
     container_name: postgresql
